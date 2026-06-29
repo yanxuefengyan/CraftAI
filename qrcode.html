@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非遗手作AI小导师 - 手机访问</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        #qrcode {
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            display: none;
+        }
+
+        #qrcode canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .url-display {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            word-break: break-all;
+            font-size: 14px;
+            color: #333;
+            display: none;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .instructions ol {
+            color: #856404;
+            padding-left: 20px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .tips {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4f8;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .tips h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+
+        .tips p {
+            color: #0c5460;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🎨</div>
+        <h1>非遗手作AI小导师</h1>
+        <p class="subtitle">扫码访问 · 随时随地学习非遗技艺</p>
+
+        <div class="input-group">
+            <input type="text" id="urlInput" placeholder="输入网址或IP地址，例如：http://192.168.1.100:8888">
+        </div>
+
+        <button class="btn" onclick="generateQR()">生成二维码</button>
+        <button class="btn btn-secondary" onclick="detectLocal()">自动检测本地服务器</button>
+
+        <div class="url-display" id="urlDisplay"></div>
+
+        <div id="qrcode"></div>
+
+        <div class="instructions">
+            <h3>📱 手机扫码步骤</h3>
+            <ol>
+                <li>确保手机和电脑在同一WiFi网络</li>
+                <li>在电脑上启动本地服务器（运行 start.bat）</li>
+                <li>复制显示的访问地址到上方输入框</li>
+                <li>点击"生成二维码"</li>
+                <li>用手机相机扫描二维码即可访问</li>
+            </ol>
+        </div>
+
+        <div class="tips">
+            <h4>💡 提示</h4>
+            <p>如果无法扫码，可能是：网络不在同一WiFi、地址输错、或服务器未启动。确保电脑防火墙允许8888端口。</p>
+        </div>
+    </div>
+
+    <script>
+        function generateQR() {
+            const url = document.getElementById('urlInput').value.trim();
+            if (!url) {
+                alert('请输入网址');
+                return;
+            }
+
+            // 确保URL格式正确
+            let finalUrl = url;
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                finalUrl = 'http://' + url;
+            }
+
+            const qrcodeDiv = document.getElementById('qrcode');
+            const urlDisplay = document.getElementById('urlDisplay');
+
+            qrcodeDiv.style.display = 'block';
+            urlDisplay.style.display = 'block';
+            urlDisplay.textContent = finalUrl;
+            qrcodeDiv.innerHTML = '';
+
+            QRCode.toCanvas(qrcodeDiv, finalUrl, {
+                width: 250,
+                margin: 2,
+                color: {
+                    dark: '#333333',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) {
+                    console.error(error);
+                    alert('生成二维码失败：' + error.message);
+                }
+            });
+        }
+
+        function detectLocal() {
+            // 尝试多种本地地址
+            const possibleUrls = [
+                window.location.origin,
+                'http://localhost:8888',
+                'http://127.0.0.1:8888'
+            ];
+
+            // 获取本机IP
+            fetch('https://api.ipify.org?format=json')
+                .then(r => r.json())
+                .then(data => {
+                    possibleUrls.push(`http://${data.ip}:8888`);
+                    document.getElementById('urlInput').value = possibleUrls[possibleUrls.length - 1];
+                })
+                .catch(() => {
+                    document.getElementById('urlInput').value = possibleUrls[0];
+                });
+        }
+
+        // 页面加载时自动检测
+        window.onload = detectLocal;
+    </script>
+</body>
+</html>

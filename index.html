@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非遗手作AI小导师</title>
+<link rel="stylesheet" href="./assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ========== 顶部导航栏 ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-brand" onclick="navigate('home')">
+      <span class="brand-icon">✂</span>
+      <span class="brand-text">非遗手作AI小导师</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-page="home" onclick="navigate('home')">首页</a>
+      <a href="#" class="nav-link" data-page="projects" onclick="navigate('home')">非遗项目</a>
+      <a href="#" class="nav-link" data-page="mylearning" onclick="navigate('mylearning')">我的学习</a>
+    </div>
+    <div class="nav-user">
+      <span class="user-avatar" id="userAvatar">学</span>
+      <span class="user-name" id="navUserName">非遗学徒</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== 首页 ========== -->
+<section class="page page-home active" id="page-home">
+  <!-- 英雄区 -->
+  <div class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <span class="hero-badge">传承 · 创新 · 体验</span>
+      <h1 class="hero-title">非遗手作AI小导师</h1>
+      <p class="hero-subtitle">一把剪刀、一竹篾、一匹布，<br>跟着AI，亲手触摸千年文化的温度</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="navigate('projects-section')">
+          开始学习
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn btn-secondary" onclick="navigate('mylearning')">
+          我的学习
+        </button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num" id="statProjects">6</div>
+        <div class="stat-label">非遗项目</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num" id="statSteps">24+</div>
+        <div class="stat-label">学习步骤</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num" id="statCompleted">0</div>
+        <div class="stat-label">已获证书</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 非遗项目区 -->
+  <div class="section" id="projects-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">01</span>
+          <h2 class="section-title">探索非遗项目</h2>
+        </div>
+        <p class="section-desc">选择你感兴趣的传统技艺，开始你的非遗之旅</p>
+      </div>
+      <div class="project-grid" id="projectGrid">
+        <!-- 项目卡片由JS动态生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 学习流程 -->
+  <div class="section section-alt">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-title-wrap">
+          <span class="section-num">02</span>
+          <h2 class="section-title">学习流程</h2>
+        </div>
+        <p class="section-desc">五步完成一次非遗手作体验</p>
+      </div>
+      <div class="workflow">
+        <div class="workflow-step">
+          <div class="workflow-icon">🎨</div>
+          <div class="workflow-num">1</div>
+          <h4>选择项目</h4>
+          <p>浏览非遗项目，选择你感兴趣的技艺</p>
+        </div>
+        <div class="workflow-line"></div>
+        <div class="workflow-step">
+          <div class="workflow-icon">📖</div>
+          <div class="workflow-num">2</div>
+          <h4>分步骤学习</h4>
+          <p>AI将复杂技艺拆解为简单易懂的步骤</p>
+        </div>
+        <div class="workflow-line"></div>
+        <div class="workflow-step">
+          <div class="workflow-icon">✋</div>
+          <div class="workflow-num">3</div>
+          <h4>动手实践</h4>
+          <p>准备材料，跟着教程亲手完成作品</p>
+        </div>
+        <div class="workflow-line"></div>
+        <div class="workflow-step">
+          <div class="workflow-icon">🤖</div>
+          <div class="workflow-num">4</div>
+          <h4>AI点评</h4>
+          <p>上传作品照片，获取AI专业点评建议</p>
+        </div>
+        <div class="workflow-line"></div>
+        <div class="workflow-step">
+          <div class="workflow-icon">🏆</div>
+          <div class="workflow-num">5</div>
+          <h4>获得证书</h4>
+          <p>完成作品后生成专属电子学习证书</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 文化价值 -->
+  <div class="section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-title-wrap">
+          <span class="section-num">03</span>
+          <h2 class="section-title">传承价值</h2>
+        </div>
+        <p class="section-desc">让非遗从"少数人守艺"走向"多数人体验"</p>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="value-icon">🌱</div>
+          <h4>降低学习门槛</h4>
+          <p>零基础用户也能获得"手把手教学"的体验，激发普通人对传统文化的兴趣与参与感。</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌍</div>
+          <h4>打破时空限制</h4>
+          <p>无论身在何处，只需打开手机或电脑，随时随地学习非遗技艺，推动非遗教育资源均衡化。</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🔄</div>
+          <h4>形成正向循环</h4>
+          <p>电子证书与学习记录提供正向激励，形成"学习—实践—成就感—继续学习"的良性循环。</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📚</div>
+          <h4>沉淀教学智慧</h4>
+          <p>通过用户作品数据，逐步沉淀各非遗项目的常见问题库，反哺教学内容优化。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="brand-icon">✂</span>
+          <span class="brand-text">非遗手作AI小导师</span>
+        </div>
+        <p class="footer-desc">让传统技艺在指尖焕发新生</p>
+        <p class="footer-copyright">© 2026 非遗手作AI小导师 · 创意方案</p>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<!-- ========== 项目详情页 ========== -->
+<section class="page page-project" id="page-project">
+  <div class="project-hero" id="projectHero">
+    <button class="back-btn" onclick="navigate('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      返回
+    </button>
+    <div class="project-hero-content">
+      <div class="project-category" id="projectCategory">剪纸</div>
+      <h1 class="project-title" id="projectTitle">剪纸艺术</h1>
+      <div class="project-meta">
+        <div class="meta-item">
+          <span class="meta-label">难度</span>
+          <div class="difficulty-stars" id="difficultyStars"></div>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-label">时长</span>
+          <span class="meta-value" id="projectDuration">约60分钟</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-label">步骤</span>
+          <span class="meta-value" id="projectStepsCount">4步</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-body">
+    <div class="container">
+      <div class="project-layout">
+        <div class="project-main">
+          <div class="project-section">
+            <h3 class="project-section-title">项目介绍</h3>
+            <p class="project-desc" id="projectDesc"></p>
+          </div>
+
+          <div class="project-section">
+            <h3 class="project-section-title">传承故事</h3>
+            <p class="project-history" id="projectHistory"></p>
+          </div>
+
+          <div class="project-section">
+            <h3 class="project-section-title">学习步骤</h3>
+            <div class="step-timeline" id="stepTimeline"></div>
+          </div>
+        </div>
+
+        <div class="project-sidebar">
+          <div class="sidebar-card">
+            <h4 class="sidebar-title">所需材料</h4>
+            <ul class="materials-list" id="materialsList"></ul>
+          </div>
+          <div class="sidebar-card sidebar-progress" id="sidebarProgress" style="display:none;">
+            <h4 class="sidebar-title">学习进度</h4>
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" width="100" height="100">
+                <circle class="progress-ring-bg" cx="50" cy="50" r="40"/>
+                <circle class="progress-ring-fill" cx="50" cy="50" r="40" id="progressRing"/>
+              </svg>
+              <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="startLearning()">
+              继续学习
+            </button>
+          </div>
+          <button class="btn btn-primary btn-start" onclick="startLearning()">
+            开始学习
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 学习工坊页 ========== -->
+<section class="page page-workshop" id="page-workshop">
+  <div class="workshop-header">
+    <div class="container">
+      <button class="back-btn" onclick="backToProject()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        返回项目
+      </button>
+      <div class="workshop-title">
+        <h2 id="workshopProjectName">剪纸艺术</h2>
+        <span class="workshop-step-info" id="workshopStepInfo">第 1 步 / 共 4 步</span>
+      </div>
+      <div class="workshop-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="workshopProgressFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="workshop-body">
+    <div class="container">
+      <div class="workshop-layout">
+        <div class="step-list-panel">
+          <h4 class="panel-title">学习步骤</h4>
+          <div class="step-list" id="stepList"></div>
+        </div>
+
+        <div class="step-viewer">
+          <div class="step-image-wrap">
+            <div class="step-image" id="stepImage">
+              <div class="step-placeholder">
+                <span class="step-num-display" id="stepNumDisplay">1</span>
+              </div>
+            </div>
+            <div class="step-materials-badge" id="stepMaterialsBadge">
+              <span class="badge-icon">🧰</span>
+              <span class="badge-text">本步骤材料</span>
+              <div class="materials-tip" id="materialsTip"></div>
+            </div>
+          </div>
+
+          <div class="step-content">
+            <h2 class="step-title" id="stepTitle">准备材料与折叠</h2>
+            <p class="step-description" id="stepDescription"></p>
+            
+            <div class="step-tips">
+              <div class="tips-header">
+                <span class="tips-icon">💡</span>
+                <span>老师傅的小贴士</span>
+              </div>
+              <ul class="tips-list" id="tipsList"></ul>
+            </div>
+
+            <div class="step-mistakes" id="commonMistakes" style="display:none;">
+              <div class="mistakes-header">
+                <span class="mistakes-icon">⚠️</span>
+                <span>常见错误与解决方法</span>
+              </div>
+            </div>
+
+            <div class="step-actions">
+              <button class="btn btn-outline" id="prevStepBtn" onclick="prevStep()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                上一步
+              </button>
+              <button class="btn btn-secondary" onclick="openReview()">
+                <span class="btn-icon">📷</span>
+                上传作品AI点评
+              </button>
+              <button class="btn btn-primary" id="nextStepBtn" onclick="nextStep()">
+                下一步
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== AI点评页 ========== -->
+<section class="page page-review" id="page-review">
+  <div class="review-container">
+    <button class="back-btn" onclick="closeReview()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      返回学习
+    </button>
+
+    <div class="review-card" id="uploadSection">
+      <h2 class="review-title">上传你的作品</h2>
+      <p class="review-subtitle">AI将从工艺精度、创意表现等维度给出专业点评</p>
+      
+      <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileUpload(event)">
+        <div class="upload-icon">📸</div>
+        <p class="upload-text">点击或拖拽上传作品照片</p>
+        <p class="upload-hint">支持 JPG、PNG 格式，建议光线充足、背景简洁</p>
+      </div>
+
+      <div class="upload-preview" id="uploadPreview" style="display:none;">
+        <img id="previewImage" src="" alt="预览">
+        <button class="reupload-btn" onclick="resetUpload()">重新上传</button>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="analyzeBtn" onclick="analyzeImage()" disabled style="margin-top:1.5rem;">
+        <span class="btn-icon">🤖</span>
+        开始AI点评
+      </button>
+    </div>
+
+    <div class="review-card" id="analyzingSection" style="display:none;">
+      <div class="analyzing-animation">
+        <div class="scanner">
+          <div class="scan-line"></div>
+        </div>
+        <div class="analyzing-text">AI正在分析你的作品...</div>
+        <div class="analyzing-steps">
+          <span id="analyzeStep1">✓ 图像识别</span>
+          <span id="analyzeStep2">工艺精度分析</span>
+          <span id="analyzeStep3">创意表现评估</span>
+          <span id="analyzeStep4">生成改进建议</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card" id="resultSection" style="display:none;">
+      <div class="result-header">
+        <div class="result-badge" id="resultBadge">良好</div>
+        <div class="result-score">
+          <div class="score-stars" id="scoreStars"></div>
+          <span class="score-num" id="scoreNum">80</span>
+          <span class="score-unit">分</span>
+        </div>
+      </div>
+
+      <div class="dimensions-section">
+        <h4 class="result-section-title">
+          <span class="title-icon gold">★</span>
+          三维度评分
+        </h4>
+        <div class="dimension-list" id="dimensionList">
+          <!-- 三个维度评分由JS动态生成 -->
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h4 class="result-section-title">
+          <span class="title-icon green">✓</span>
+          做得好的地方
+        </h4>
+        <ul class="result-list green-list" id="strengthsList"></ul>
+      </div>
+
+      <div class="result-section">
+        <h4 class="result-section-title">
+          <span class="title-icon red">✎</span>
+          改进建议
+        </h4>
+        <ul class="result-list red-list" id="suggestionsList"></ul>
+      </div>
+
+      <div class="result-advice">
+        <div class="advice-icon">💬</div>
+        <p class="advice-text" id="adviceText"></p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-outline" onclick="retryReview()">再试一次</button>
+        <button class="btn btn-primary" onclick="finishReview()">
+          <span id="reviewNextText">继续下一步</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 证书页 ========== -->
+<section class="page page-certificate" id="page-certificate">
+  <div class="certificate-container">
+    <button class="back-btn" onclick="navigate('mylearning')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      返回我的学习
+    </button>
+
+    <div class="certificate-scroll" id="certificateScroll">
+      <div class="cert-scroll-top"></div>
+      <div class="cert-scroll-bottom"></div>
+      <div class="certificate-inner" id="certificateInner">
+        <div class="cert-corner tl"></div>
+        <div class="cert-corner tr"></div>
+        <div class="cert-corner bl"></div>
+        <div class="cert-corner br"></div>
+        
+        <div class="cert-pattern-top"></div>
+        <div class="cert-pattern-bottom"></div>
+
+        <div class="cert-header">
+          <div class="cert-ornament left">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <path d="M30 5 L45 15 L55 30 L45 45 L30 55 L15 45 L5 30 L15 15 Z" fill="none" stroke="#C9A96E" stroke-width="1.5"/>
+              <path d="M30 15 L40 22 L45 35 L38 45 L30 50 L22 45 L15 35 L20 22 Z" fill="none" stroke="#C9A96E" stroke-width="1"/>
+              <circle cx="30" cy="30" r="8" fill="none" stroke="#C9A96E" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="cert-title">
+            <div class="cert-title-cn">非遗手作学习证书</div>
+            <div class="cert-title-divider">
+              <span class="divider-line"></span>
+              <span class="divider-dot">❖</span>
+              <span class="divider-line"></span>
+            </div>
+            <div class="cert-title-en">CERTIFICATE OF ACHIEVEMENT</div>
+          </div>
+          <div class="cert-ornament right">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <path d="M30 5 L45 15 L55 30 L45 45 L30 55 L15 45 L5 30 L15 15 Z" fill="none" stroke="#C9A96E" stroke-width="1.5"/>
+              <path d="M30 15 L40 22 L45 35 L38 45 L30 50 L22 45 L15 35 L20 22 Z" fill="none" stroke="#C9A96E" stroke-width="1"/>
+              <circle cx="30" cy="30" r="8" fill="none" stroke="#C9A96E" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="cert-body">
+          <p class="cert-text">兹证明</p>
+          <p class="cert-name" id="certUserName">非遗学徒</p>
+          <p class="cert-text">
+            于 <span class="cert-highlight" id="certDate">2026年6月</span> 完成了
+          </p>
+          <div class="cert-project-wrap">
+            <span class="cert-project-decor left">〔</span>
+            <p class="cert-project" id="certProjectName">剪纸艺术</p>
+            <span class="cert-project-decor right">〕</span>
+          </div>
+          <p class="cert-text">
+            全部学习课程，勤奋好学，成绩优异，特颁此证，以资鼓励。
+          </p>
+        </div>
+
+        <div class="cert-footer">
+          <div class="cert-stamp-wrap">
+            <div class="cert-stamp">
+              <div class="stamp-inner">
+                <div class="stamp-text">非遗传承</div>
+                <div class="stamp-seal">印</div>
+              </div>
+            </div>
+          </div>
+          <div class="cert-issuer">
+            <p class="issuer-name">非遗手作AI小导师</p>
+            <p class="issuer-sub">· 颁发 ·</p>
+            <p class="cert-id">证书编号：<span id="certId">NHY20260629001</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-actions">
+      <button class="btn btn-secondary" onclick="shareCertificate()">
+        <span class="btn-icon">🔗</span>
+        分享证书
+      </button>
+      <button class="btn btn-primary" onclick="downloadCertificate()">
+        <span class="btn-icon">📥</span>
+        下载证书
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 我的学习页 ========== -->
+<section class="page page-mylearning" id="page-mylearning">
+  <div class="mylearning-hero">
+    <div class="container">
+      <div class="mylearning-header">
+        <div class="user-info">
+          <div class="user-avatar-large" id="myAvatar">学</div>
+          <div class="user-details">
+            <h2 class="user-name-large" id="myUserName">非遗学徒</h2>
+            <p class="user-title">非遗文化爱好者</p>
+          </div>
+        </div>
+        <div class="user-stats">
+          <div class="stat-box">
+            <div class="stat-box-num" id="myProgressCount">0</div>
+            <div class="stat-box-label">进行中</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-num" id="myCompletedCount">0</div>
+            <div class="stat-box-label">已完成</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-num" id="myCertCount">0</div>
+            <div class="stat-box-label">证书数</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mylearning-body">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="in-progress" onclick="switchTab('in-progress')">进行中</button>
+        <button class="tab-btn" data-tab="completed" onclick="switchTab('completed')">已完成</button>
+        <button class="tab-btn" data-tab="certificates" onclick="switchTab('certificates')">我的证书</button>
+      </div>
+
+      <div class="tab-content active" id="tab-in-progress">
+        <div class="learning-grid" id="inProgressGrid">
+          <!-- 进行中的项目 -->
+        </div>
+        <div class="empty-state" id="inProgressEmpty">
+          <div class="empty-icon">📚</div>
+          <p>还没有在学的项目</p>
+          <button class="btn btn-primary" onclick="navigate('home')">去探索非遗项目</button>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-completed">
+        <div class="learning-grid" id="completedGrid">
+          <!-- 已完成的项目 -->
+        </div>
+        <div class="empty-state" id="completedEmpty">
+          <div class="empty-icon">🎯</div>
+          <p>还没有完成的项目</p>
+          <button class="btn btn-primary" onclick="navigate('home')">开始第一个项目</button>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-certificates">
+        <div class="cert-grid" id="certGrid">
+          <!-- 证书列表 -->
+        </div>
+        <div class="empty-state" id="certEmpty">
+          <div class="empty-icon">🏆</div>
+          <p>还没有获得证书</p>
+          <button class="btn btn-primary" onclick="navigate('home')">完成项目获取证书</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 昵称设置弹窗 ========== -->
+<div class="modal" id="nameModal">
+  <div class="modal-mask" onclick="closeNameModal()"></div>
+  <div class="modal-card">
+    <h3 class="modal-title">欢迎来到非遗手作AI小导师</h3>
+    <p class="modal-desc">请输入你的昵称，开始你的非遗学习之旅</p>
+    <input type="text" class="modal-input" id="nameInput" placeholder="请输入昵称" maxlength="12">
+    <button class="btn btn-primary btn-full" onclick="saveName()">开始探索</button>
+  </div>
+</div>
+
+<!-- Toast 提示 -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="./assets/js/data.js"></script>
+<script src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="embBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FDF5EB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F0E4D4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#embBg)"/>
+  <g transform="translate(200, 150)">
+    <circle cx="0" cy="0" r="90" fill="none" stroke="#8B7355" stroke-width="6"/>
+    <circle cx="0" cy="0" r="80" fill="#FDF8F3"/>
+    <g transform="translate(-30, -20)">
+      <path d="M0,30 Q0,0 30,0 Q60,0 60,30 Q60,60 30,60 Q0,60 0,30" fill="#C45C3E" opacity="0.7"/>
+      <ellipse cx="15" cy="25" rx="8" ry="12" fill="#FDF8F3" opacity="0.5"/>
+    </g>
+    <g transform="translate(10, -40)">
+      <path d="M20,0 L25,15 L40,15 L28,24 L33,40 L20,30 L7,40 L12,24 L0,15 L15,15 Z" fill="#C9A96E" opacity="0.8"/>
+    </g>
+    <g transform="translate(-5, 20)">
+      <path d="M0,20 Q10,0 20,20 Q30,0 40,20 Q30,40 20,40 Q10,40 0,20" fill="#6B8E6B" opacity="0.7"/>
+    </g>
+    <g transform="translate(-55, 5)" stroke="#C45C3E" stroke-width="1.5" fill="none" opacity="0.6">
+      <path d="M0,0 Q5,-10 10,0 Q15,10 20,0 Q25,-10 30,0"/>
+      <path d="M0,8 Q5,-2 10,8 Q15,18 20,8 Q25,-2 30,8"/>
+    </g>
+  </g>
+  <g transform="translate(320, 50)" opacity="0.8">
+    <line x1="0" y1="0" x2="-30" y2="30" stroke="#C45C3E" stroke-width="2"/>
+    <path d="M0,0 L-5,-3 L-3,2 Z" fill="#2C1810"/>
+  </g>
+</svg>

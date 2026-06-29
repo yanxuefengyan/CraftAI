@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#FDF8F3"/>
+  <g transform="translate(300, 200)">
+    <path d="M-100,-80 L0,0 L100,-80 L80,0 L0,80 L-80,0 Z" fill="#E84C3D" opacity="0.85"/>
+    <g transform="translate(-100, -80)" opacity="0.4">
+      <rect x="0" y="0" width="200" height="160" fill="none" stroke="#C9A96E" stroke-width="2" stroke-dasharray="8,4"/>
+      <path d="M100,0 L100,160" stroke="#C9A96E" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <path d="M0,80 L200,80" stroke="#C9A96E" stroke-width="1.5" stroke-dasharray="4,4"/>
+    </g>
+    <path d="M-30,-30 L-20,-40 L-10,-30 L-20,-20 Z" fill="#2C1810"/>
+    <path d="M30,-30 L40,-40 L50,-30 L40,-20 Z" fill="#2C1810"/>
+  </g>
+  <text x="300" y="380" text-anchor="middle" fill="#8C7B6B" font-family="serif" font-size="14">步骤1：准备材料与折叠</text>
+</svg>
